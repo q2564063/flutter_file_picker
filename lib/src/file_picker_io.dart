@@ -149,10 +149,10 @@ class FilePickerIO extends FilePicker {
       List<String>? allowedExtensions,
       Uint8List? bytes,
       bool lockParentWindow = false}) {
-    if (Platform.isIOS || Platform.isAndroid) {
+    if (Platform.isIOS || Platform.isAndroid || Platform.operatingSystem == "ohos") {
       if (bytes == null) {
         throw ArgumentError(
-            'Bytes are required on Android & iOS when saving a file.');
+            'Bytes are required on Android, iOS & OHOS when saving a file.');
       }
 
       return _channel.invokeMethod("save", {
