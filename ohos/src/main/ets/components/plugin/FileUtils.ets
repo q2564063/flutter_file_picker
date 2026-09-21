@@ -71,7 +71,10 @@ export class FileUtils {
       if (inputFile == null) {
         return null;
       }
-      let newName: string = decodeURI(fileName);
+      // The picker returns a URI-encoded path. Decode only the file-name
+      // component so reserved characters such as "#" are restored without
+      // accidentally decoding path separators in the complete URI.
+      let newName: string = decodeURIComponent(fileName);
       let finalPath = FileUtils.createUniqueCachePath(path, newName);
       fs.copyFileSync(inputFile.fd, finalPath);
       uri = FileUtils.replaceFileName(uri, fileName, newName)
